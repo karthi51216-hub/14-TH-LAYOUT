@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Precision Haircut • Luxe Salon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#4b2432;
+      --text:#fff;
+      --muted:rgba(255,255,255,.70);
+      --muted2:rgba(255,255,255,.55);
+      --accent:#ff2d6f;
+      --accent2:#ff4d85;
+      --line:rgba(255,255,255,.16);
+      --shadow:0 18px 42px rgba(0,0,0,.28);
+      --panel:#221019;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+
+    .page{ width:min(1100px, 96%); margin:0 auto; padding:14px 0 30px; }
+
+    /* NAVBAR */
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 18px;
+      border:2px solid var(--accent);
+      border-radius:18px; position:relative;
+      background: rgba(75,36,50,.22);
+      backdrop-filter: blur(10px);
+    }
+    header::after{
+      content:""; position:absolute; left:0; right:0; bottom:-1px;
+      height:2px; background:var(--accent); opacity:.55; border-radius:999px;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800; color:var(--accent);
+    }
+    .brand svg{ width:26px;height:26px; fill:var(--accent); }
+    nav{ display:flex; gap:34px; align-items:center; font-weight:600; font-size:14px; }
+    nav a{ color:rgba(255,255,255,.88); }
+    nav a:hover{ color:#fff; }
+    .avatar{
+      width:42px;height:42px;border-radius:14px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* LAYOUT */
+    .wrap{
+      margin-top: 18px;
+      padding: 8px 0 0;
+    }
+    h1{
+      margin: 6px 0 8px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .desc{
+      margin:0;
+      max-width: 880px;
+      color: rgba(255,255,255,.70);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    /* divider + meta (Duration / Price) */
+    .metaLine{
+      margin-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.30);
+      width: min(760px, 92%);
+      opacity: .7;
+    }
+    .metaRow{
+      display:flex;
+      gap: 80px;
+      margin-top: 12px;
+      font-size: 10px;
+      color: rgba(255,255,255,.70);
+    }
+    .metaBox .k{ color: rgba(255,255,255,.55); font-weight:700; display:block; margin-bottom: 3px; }
+    .metaBox .v{ font-weight:800; color: rgba(255,255,255,.80); }
+
+    /* Benefits panel */
+    .secTitle{
+      margin: 24px 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .benefitsPanel{
+      width: min(820px, 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.28));
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    }
+    .benefit{
+      display:flex;
+      gap:12px;
+      padding: 10px 6px;
+    }
+    .iconBox{
+      width:34px; height:34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+    .iconBox svg{ width:18px; height:18px; stroke:#fff; opacity:.8; }
+    .bText h4{
+      margin:0;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .bText p{
+      margin: 3px 0 0;
+      font-size: 10px;
+      color: rgba(255,255,255,.60);
+      line-height:1.6;
+      max-width: 660px;
+    }
+
+    /* Recommended stylist */
+    .recRow{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items:center;
+    }
+    .recCard h3{
+      margin:0 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .recName{ font-size: 12px; font-weight: 900; margin:0; }
+    .recRole{ margin: 4px 0 10px; font-size: 10px; color: rgba(255,255,255,.60); }
+    .profileBtn{
+      padding: 6px 12px;
+      border-radius: 8px;
+      border:1px solid rgba(255,45,111,.55);
+      background: transparent;
+      color:#fff;
+      font-weight:800;
+      font-size: 11px;
+      cursor:pointer;
+    }
+    .profileBtn:hover{ background: rgba(255,45,111,.12); }
+
+    .styImg{
+      width: min(420px, 100%);
+      height: 220px;
+      border-radius: 6px;
+      overflow:hidden;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      margin-left:auto;
+      box-shadow: 0 18px 42px rgba(0,0,0,.25);
+    }
+    .styImg img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Book Button */
+    .bookWrap{
+      margin-top: 26px;
+    }
+    .bookBtn{
+      padding: 14px 22px;
+      min-width: 220px;
+      border-radius: 14px;
+      border:0;
+      background: var(--accent);
+      color:#fff;
+      font-weight: 900;
+      cursor:pointer;
+      box-shadow: 0 14px 26px rgba(255,45,111,.22);
+      font-size: 14px;
+    }
+    .bookBtn:hover{ background: var(--accent2); }
+
+    @media (max-width: 900px){
+      .recRow{ grid-template-columns: 1fr; }
+      .styImg{ margin-left:0; }
+      .metaRow{ gap: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <a class="brand" href="home.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        Luxe Salon
+      </a>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="service.html" style="color:#fff;">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="avatar">
+        <a href="user.html"><img src="animation 3.jpg" alt="Profile"></a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h1 id="serviceTitle">Precision Haircut</h1>
+
+      <p class="desc">
+        Experience the art of precision haircutting at Luxora. Our skilled stylists use advanced techniques
+        to create a personalized look that complements your features and lifestyle. From classic bobs to
+        modern layers, we tailor each cut to enhance your natural beauty and ensure a flawless finish.
+      </p>
+
+      <div class="metaLine"></div>
+
+      <div class="metaRow">
+        <div class="metaBox">
+          <span class="k">Duration</span>
+          <span class="v" id="durationVal">60 minutes</span>
+        </div>
+
+        <div class="metaBox">
+          <span class="k">Price</span>
+          <span class="v" id="priceVal">$85</span>
+        </div>
+      </div>
+
+      <div class="secTitle">Benefits</div>
+
+      <div class="benefitsPanel">
+        <div class="benefit">
+          <div class="iconBox">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M4 20c4-4 12-4 16 0"/>
+              <path d="M12 4a4 4 0 0 1 4 4c0 3-4 6-4 6s-4-3-4-6a4 4 0 0 1 4-4z"/>
+            </svg>
+          </div>
+          <div class="bText">
+            <h4>Expert Stylists</h4>
+            <p>Our stylists are trained in the latest cutting techniques to deliver a precise and stylish haircut.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="iconBox">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M7 20h10"/>
+              <path d="M12 4a6 6 0 0 1 6 6v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-4a6 6 0 0 1 6-6z"/>
+            </svg>
+          </div>
+          <div class="bText">
+            <h4>Personalized Consultation</h4>
+            <p>We take the time to understand your hair type and preferences to create a personalized look.</p>
+          </div>
+        </div>
+
+        <div class="benefit">
+          <div class="iconBox">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M4 7h16"/>
+              <path d="M6 7v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/>
+              <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </div>
+          <div class="bText">
+            <h4>Relaxing Environment</h4>
+            <p>Enjoy a relaxing and comfortable experience in our modern salon environment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="secTitle">Recommended Stylist</div>
+
+      <div class="recRow">
+        <div class="recCard">
+          <p class="recName" id="styName">Sophia Bennett</p>
+          <p class="recRole">Senior Stylist</p>
+          <button class="profileBtn" id="profileBtn">View Profile</button>
+        </div>
+
+        <div class="styImg">
+          <img src="women 1.jpg" alt="Recommended stylist">
+        </div>
+      </div>
+
+      <div class="bookWrap">
+        <button class="bookBtn" id="bookBtn">Book Appointment</button>
+      </div>
+    </main>
+
+  </div>
+
+<script>
+  // When clicking Book, save details so booking page can auto-fill
+  document.getElementById("bookBtn").addEventListener("click", () => {
+    const service = document.getElementById("serviceTitle").textContent.trim();
+    const duration = document.getElementById("durationVal").textContent.trim();
+    const price = document.getElementById("priceVal").textContent.trim();
+
+    localStorage.setItem("selectedServiceDetail", JSON.stringify({
+      service, duration, price
+    }));
+
+    // if you want also set bookingInfo.service:
+    try{
+      const booking = JSON.parse(localStorage.getItem("bookingInfo") || "null") || {};
+      booking.service = service;
+      localStorage.setItem("bookingInfo", JSON.stringify(booking));
+    }catch(e){}
+
+    window.location.href = "booking.html";
+  });
+
+  // View Profile (optional)
+  document.getElementById("profileBtn").addEventListener("click", () => {
+    // your profile page name here
+    window.location.href = "profile.html";
+  });
+</script>
+</body>
+</html>

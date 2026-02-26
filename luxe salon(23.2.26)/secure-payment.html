@@ -1,0 +1,212 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Secure Payment • Luxe Salon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#4b2432;
+    --text:#fff;
+    --muted:rgba(255,255,255,.65);
+    --accent:#ff2d6f;
+    --accent2:#ff4d85;
+    --line:rgba(255,255,255,.14);
+    --pill:#7dd1d1; /* cyan */
+    --shadow:0 18px 42px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  a{color:inherit;text-decoration:none}
+  .page{ width:min(1100px, 96%); margin:0 auto; padding:14px 0 30px; }
+
+  /* navbar */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:14px 18px;
+    border:2px solid var(--accent); border-radius:18px; position:relative;
+  }
+  header::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px;
+    height:2px; background:var(--accent); opacity:.55; border-radius:999px;
+  }
+  .brand{ display:flex; gap:10px; align-items:center; font-weight:800; color:var(--accent); }
+  .brand svg{ width:26px; height:26px; fill:var(--accent); }
+  nav{ display:flex; gap:34px; font-weight:600; font-size:14px; }
+  nav a{ color:rgba(255,255,255,.88); }
+  nav a:hover{ color:#fff; }
+  .avatar{ width:42px;height:42px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); }
+  .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* content */
+  .center{
+    width:min(560px, 92%);
+    margin: 36px auto 0;
+    text-align:left;
+  }
+  h1{
+    margin:0;
+    text-align:center;
+    font-size:18px;
+    font-weight:800;
+  }
+  .sectionTitle{
+    margin: 34px 0 12px;
+    font-size: 14px;
+    font-weight:800;
+  }
+
+  .pill{
+    width:100%;
+    border-radius: 14px;
+    border:0;
+    padding: 12px 18px;
+    font-weight:700;
+    cursor:pointer;
+    text-align:left;
+  }
+  .pill.card{ background: var(--pill); color:#0b1a1a; }
+  .pill.upi{ background: #fff; color:#111; margin-top:10px; }
+
+  .amount{
+    margin-top: 34px;
+  }
+  .rows{
+    margin-top: 10px;
+    display:grid;
+    gap: 10px;
+  }
+  .row{
+    display:flex;
+    justify-content:space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,.75);
+  }
+  .row .k{ color: rgba(255,45,111,.70); }
+  .stripe{
+    margin-top: 22px;
+    text-align:center;
+    font-size: 10px;
+    color: rgba(255,45,111,.70);
+  }
+
+  .payWrap{
+    margin-top: 56px;
+    display:flex;
+    justify-content:center;
+  }
+  .payBtn{
+    width: 300px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border:0;
+    background: var(--accent);
+    color:#fff;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow: 0 14px 26px rgba(255,45,111,.20);
+    text-transform: lowercase;
+  }
+  .payBtn:hover{ background: var(--accent2); }
+</style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="home.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        Luxe Salon
+      </a>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="service.html">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="avatar">
+        <img src="animation 3.jpg" alt="Profile">
+      </div>
+    </header>
+
+    <div class="center">
+      <h1>Secure Payment</h1>
+
+      <div class="sectionTitle">Payment Method</div>
+
+      <!-- click -> your card payment page -->
+      <button class="pill card" id="cardBtn">Credit / Debit Card</button>
+      <button class="pill upi" id="upiBtn">UPI Payment</button>
+
+      <div class="amount">
+        <div class="sectionTitle">Amount Summary</div>
+
+        <div class="rows">
+          <div class="row"><span class="k">Subtotal</span><span id="subVal">$120</span></div>
+          <div class="row"><span class="k">Taxes</span><span id="taxVal">$10</span></div>
+          <div class="row"><span class="k">Total</span><span id="totalVal">$130</span></div>
+        </div>
+
+        <div class="stripe">Secure payment powered by Stripe</div>
+      </div>
+
+      <div class="payWrap">
+        <button class="payBtn" id="payBtn">pay &amp; Confirm booking</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ------- Pull booking total from localStorage (optional) -------
+  // booking.html saves: localStorage.bookingInfo = { total:"$120", ... }
+  let subtotal = 120;
+  try{
+    const booking = JSON.parse(localStorage.getItem("bookingInfo") || "null");
+    if(booking && booking.total){
+      subtotal = Number(String(booking.total).replace("$","")) || subtotal;
+    }
+  }catch(e){}
+
+  const tax = 10;
+  document.getElementById("subVal").textContent = `$${subtotal}`;
+  document.getElementById("taxVal").textContent = `$${tax}`;
+  document.getElementById("totalVal").textContent = `$${subtotal + tax}`;
+
+  // ------- Navigation rules as you asked -------
+  // 1) Credit/Debit click -> your existing payment page
+  // change file name below to your page name
+  document.getElementById("cardBtn").addEventListener("click", () => {
+    window.location.href = "payment.html"; // 
+  });
+
+  // UPI (optional)
+  document.getElementById("upiBtn").addEventListener("click", () => {
+    alert("UPI flow ");
+  });
+
+  // 2) Pay -> success page
+  document.getElementById("payBtn").addEventListener("click", () => {
+    // generate booking id and save for success page
+    const bookingId = "#"+Math.floor(10000 + Math.random()*90000);
+    localStorage.setItem("bookingId", bookingId);
+    localStorage.setItem("paidTotal", `$${subtotal + tax}`);
+    window.location.href = "booking-success.html";
+  });
+</script>
+</body>
+</html>

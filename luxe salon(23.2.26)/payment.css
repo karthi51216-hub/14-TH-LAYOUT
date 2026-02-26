@@ -1,0 +1,137 @@
+
+
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#5a2735;
+  color:white;
+}
+
+/* HEADER */
+.brand-name{
+  font-size:24px;
+  color:#ff2d6f;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  border:2px solid #ff2d6f;
+  border-radius:20px;
+  margin:15px;
+}
+header nav a{
+  margin:0 15px;
+  color:white;
+  text-decoration:none;
+}
+header img{
+  width:40px;
+  border-radius:50%;
+}
+
+/* CONTAINER */
+.container{
+  padding:40px;
+  max-width:1100px;
+  margin:auto;
+}
+
+h1{ margin-bottom:10px; }
+
+.gold-card{
+  width:260px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+/* PAYMENT SECTION */
+.payment-option{
+  background:#ddd;
+  color:black;
+  padding:12px 20px;
+  border-radius:25px;
+  margin:15px 0;
+  cursor:pointer;
+  width:400px;
+}
+
+.card-form{
+  display:none;
+  background:#eee;
+  padding:20px;
+  border-radius:15px;
+  width:420px;
+  color:black;
+  box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+
+.card-form input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+  background:#ddd;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+}
+
+.pay-btn{
+  margin-top:30px;
+  padding:12px 40px;
+  background:#ff2d6f;
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.pay-btn:hover{
+  background:#ff4d85;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:#5a2735;
+  padding:40px;
+  border-radius:20px;
+  width:600px;
+  border:3px solid #ff2d6f;
+  text-align:center;
+}
+
+.modal-content h2{
+  margin-bottom:10px;
+}
+
+.modal-content hr{
+  border:1px solid rgba(255,255,255,.3);
+  margin:20px 0;
+}
+
+.modal-content button{
+  padding:10px 30px;
+  background:#ff2d6f;
+  border:none;
+  border-radius:8px;
+  color:white;
+  cursor:pointer;
+}

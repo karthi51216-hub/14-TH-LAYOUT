@@ -1,0 +1,104 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+<link rel="stylesheet" href="payment.css">
+
+</head>
+<body>
+    
+<header>
+  <div><strong class="brand-name">Luxe Salon</strong></div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="membership.html">Membership</a>
+  </nav>
+  <img src="animation 3.jpg">
+</header>
+
+<div class="container">
+
+  <h1>Checkout</h1>
+  <p><strong>Gold Membership</strong></p>
+  <p style="color:#ff2d6f;">Enjoy exclusive benefits and discounts on all services.</p>
+
+  <img class="gold-card" src="debit card.jpg">
+
+  <h3>Payment Method</h3>
+
+  <div class="payment-option" onclick="toggleCard()">
+    Credit / Debit Card
+  </div>
+
+  <div class="card-form" id="cardForm">
+    <p><strong>Credit / Debit Card</strong></p>
+    <input type="text" id="cardNumber" value="1234 5678 9874 5263">
+    <input type="text" id="cardName" value="John Doe">
+
+    <div class="row">
+      <input type="text" value="12/27">
+      <input type="text" value="1234">
+    </div>
+  </div>
+
+  <div class="payment-option" style="background:#7cc5c5; color:black;">
+    UPI Payment
+  </div>
+
+  <p style="color:#ff2d6f;">Secure payment. Your data is protected.</p>
+
+  <button class="pay-btn" onclick="showModal()">
+    Pay & Activate Membership
+  </button>
+
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <h2>Membership Activated</h2>
+    <p>Your membership is now active and ready to use. Enjoy the benefits!</p>
+
+    <hr>
+
+    <div style="display:flex; justify-content:space-between;">
+      <div>
+        <p style="color:#ff2d6f;">Membership ID</p>
+        <strong>#234567890</strong>
+      </div>
+
+      <div>
+        <p style="color:#ff2d6f;">Valid Until</p>
+        <strong>December 31, 2024</strong>
+      </div>
+    </div>
+
+    <br>
+    <button onclick="goHome()">Go to Home</button>
+  </div>
+</div>
+
+<script>
+function toggleCard(){
+  const form = document.getElementById("cardForm");
+  form.style.display = form.style.display === "block" ? "none" : "block";
+}
+
+function showModal(){
+  document.getElementById("successModal").style.display = "flex";
+}
+
+function goHome(){
+  window.location.href = "home.html";
+}
+</script>
+
+
+</body>
+</html>

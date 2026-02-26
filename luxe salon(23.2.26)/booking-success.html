@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Booked Successfully • Luxe Salon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#4b2432;
+    --text:#fff;
+    --muted:rgba(255,255,255,.70);
+    --accent:#ff2d6f;
+    --accent2:#ff4d85;
+    --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  a{color:inherit;text-decoration:none}
+  .page{ width:min(1100px, 96%); margin:0 auto; padding:14px 0 30px; }
+
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:14px 18px;
+    border:2px solid var(--accent); border-radius:18px; position:relative;
+  }
+  header::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px;
+    height:2px; background:var(--accent); opacity:.55; border-radius:999px;
+  }
+  .brand{ display:flex; gap:10px; align-items:center; font-weight:800; color:var(--accent); }
+  .brand svg{ width:26px; height:26px; fill:var(--accent); }
+  nav{ display:flex; gap:34px; font-weight:600; font-size:14px; }
+  nav a{ color:rgba(255,255,255,.88); }
+  nav a:hover{ color:#fff; }
+  .avatar{ width:42px;height:42px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); }
+  .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .wrap{
+    width:min(860px, 92%);
+    margin: 40px auto 0;
+    text-align:center;
+  }
+  h1{
+    margin:0 0 18px;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  /* green badge */
+  .badge{
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 20px;
+    background: #16d37a;
+    border-radius: 50%;
+    position:relative;
+    clip-path: polygon(
+      50% 0%, 58% 6%, 66% 2%, 73% 9%, 82% 6%, 86% 15%, 96% 16%,
+      94% 26%, 100% 34%, 93% 41%, 98% 50%, 93% 59%, 100% 66%,
+      94% 74%, 96% 84%, 86% 85%, 82% 94%, 73% 91%, 66% 98%,
+      58% 94%, 50% 100%, 42% 94%, 34% 98%, 27% 91%, 18% 94%,
+      14% 85%, 4% 84%, 6% 74%, 0% 66%, 7% 59%, 2% 50%, 7% 41%,
+      0% 34%, 6% 26%, 4% 16%, 14% 15%, 18% 6%, 27% 9%, 34% 2%, 42% 6%
+    );
+    display:grid;
+    place-items:center;
+  }
+  .badge .check{
+    width: 120px; height: 70px;
+    border-left: 18px solid #fff;
+    border-bottom: 18px solid #fff;
+    transform: rotate(-45deg);
+    margin-top:-10px;
+  }
+
+  .small{
+    font-size: 11px;
+    color: rgba(255,255,255,.70);
+    margin-bottom: 14px;
+  }
+
+  .grid{
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,.28);
+    border-bottom: 1px solid rgba(255,255,255,.28);
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:0;
+    margin: 14px 0 18px;
+    text-align:left;
+  }
+  .cell{
+    padding: 14px 12px;
+    border-top: 1px solid rgba(255,255,255,.18);
+  }
+  .cell:nth-child(1), .cell:nth-child(2){ border-top: none; }
+  .k{
+    font-size: 10px;
+    color: rgba(255,45,111,.80);
+    margin-bottom: 2px;
+    font-weight:800;
+  }
+  .v{
+    font-size: 11px;
+    color: rgba(255,255,255,.86);
+    font-weight:700;
+  }
+
+  .btnRow{
+    display:flex;
+    justify-content:center;
+    gap: 12px;
+    flex-wrap:wrap;
+    margin-top: 10px;
+  }
+  .btn{
+    min-width: 170px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border:0;
+    cursor:pointer;
+    font-weight:900;
+    font-size: 12px;
+  }
+  .btn.primary{ background: var(--accent); color:#fff; }
+  .btn.primary:hover{ background: var(--accent2); }
+  .btn.light{
+    background: #fff;
+    color: var(--accent);
+  }
+</style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="home.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        Luxe Salon
+      </a>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="service.html">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="avatar">
+        <img src="animation 3.jpg" alt="Profile">
+      </div>
+    </header>
+
+    <div class="wrap">
+      <h1>Appointment Booked Successfully</h1>
+
+      <div class="badge"><div class="check"></div></div>
+
+      <div class="small">
+        Your appointment has been successfully booked. Here are the details:
+      </div>
+
+      <div class="grid">
+        <div class="cell">
+          <div class="k">Booking ID</div>
+          <div class="v" id="bid">#123456</div>
+        </div>
+        <div class="cell">
+          <div class="k">Service</div>
+          <div class="v" id="svc">Haircut &amp; Style</div>
+        </div>
+        <div class="cell">
+          <div class="k">Stylist</div>
+          <div class="v" id="sty">Ava Harper</div>
+        </div>
+        <div class="cell">
+          <div class="k">Date &amp; Time</div>
+          <div class="v" id="dt">July 20, 2024, 2:00 PM</div>
+        </div>
+      </div>
+
+      <div class="btnRow">
+        <button class="btn primary" id="viewBtn">View My Bookings</button>
+        <button class="btn light" id="homeBtn">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // fill details from localStorage (bookingInfo + bookingId)
+  const bid = localStorage.getItem("bookingId") || "#123456";
+  document.getElementById("bid").textContent = bid;
+
+  try{
+    const booking = JSON.parse(localStorage.getItem("bookingInfo") || "null");
+    if(booking){
+      // service
+      if(booking.service) document.getElementById("svc").textContent = booking.service;
+
+      // stylist
+      if(booking.stylist) document.getElementById("sty").textContent = booking.stylist;
+
+      // date + time formatting
+      let d = booking.date || "";
+      let t = booking.time || "";
+      // if date is YYYY-MM-DD, convert to readable
+      if(/^\d{4}-\d{2}-\d{2}$/.test(d)){
+        const [yy,mm,dd] = d.split("-").map(Number);
+        const dateObj = new Date(yy, mm-1, dd);
+        const pretty = dateObj.toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
+        d = pretty;
+      }
+      document.getElementById("dt").textContent = (d && t) ? `${d}, ${t.replace("-", " - ")}` : (d || t || "July 20, 2024, 2:00 PM");
+    }
+  }catch(e){}
+
+  // buttons
+  document.getElementById("homeBtn").addEventListener("click", () => {
+    window.location.href = "home.html";
+  });
+
+  document.getElementById("viewBtn").addEventListener("click", () => {
+    window.location.href = "profile.html"; // your bookings page
+  });
+</script>
+</body>
+</html>

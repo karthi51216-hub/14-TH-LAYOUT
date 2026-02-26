@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxe Salon • Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#4b2432;
+      --bg2:#3b1b27;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.70);
+      --line:rgba(255,255,255,.12);
+      --accent:#ff2d6f;
+      --accent2:#ff4d85;
+      --panel:rgba(255,255,255,.05);
+      --shadow:0 18px 42px rgba(0,0,0,.28);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .page{
+      width:min(1100px, 96%);
+      margin: 0 auto;
+      padding: 14px 0 26px;
+    }
+
+    /* NAVBAR */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 18px;
+      border:2px solid var(--accent);
+      border-radius: 18px;
+      position:relative;
+    }
+    header::after{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:-1px;
+      height:2px;
+      background: var(--accent);
+      opacity:.55;
+      border-radius: 999px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      color: var(--accent);
+    }
+    .brand svg{ width:26px; height:26px; fill: var(--accent); }
+    nav{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a{ color: rgba(255,255,255,.88); }
+    nav a:hover{ color:#fff; }
+    nav a.active{ color:#fff; }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .avatar{
+      width:42px; height:42px;
+      border-radius: 14px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* MAIN LAYOUT */
+    .main{
+      display:grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 28px;
+      padding: 26px 0 0;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .main{ grid-template-columns: 1fr; }
+    }
+
+    /* USER INFO */
+    .user{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-top: 10px;
+    }
+    .user .pic{
+      width:74px; height:74px;
+      border-radius:999px;
+      overflow:hidden;
+      border:2px solid rgba(255,255,255,.18);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.08);
+    }
+    .user .pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .user h2{
+      margin:0;
+      font-size:16px;
+      font-weight:700;
+    }
+    .user p{
+      margin:2px 0 0;
+      font-size:12px;
+      color: rgba(255,255,255,.60);
+    }
+
+    /* SECTION TITLE */
+    .title-row{
+      margin-top: 18px;
+      font-size: 11px;
+      color: rgba(255,255,255,.80);
+      letter-spacing:.02em;
+    }
+    .underline{
+      margin-top: 10px;
+      height:2px;
+      width: 72%;
+      background: rgba(255,255,255,.22);
+      border-radius: 999px;
+    }
+
+    /* BOOKINGS */
+    .bookings{
+      margin-top: 16px;
+      display:grid;
+      gap: 20px;
+      max-width: 520px;
+    }
+    .booking{
+      color: rgba(255,255,255,.85);
+    }
+    .booking .id{
+      font-size: 10px;
+      color: rgba(255,45,111,.85);
+      margin-bottom: 4px;
+    }
+    .booking h3{
+      margin:0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .booking .meta{
+      margin-top: 4px;
+      font-size: 10px;
+      color: rgba(255,45,111,.75);
+      line-height: 1.6;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight:700;
+      font-size: 11px;
+      border:1px solid rgba(255,255,255,.18);
+      cursor:pointer;
+      margin-top: 10px;
+      background: white; 
+    color:#ff2d6f ;}
+      
+    .btn:hover{ background: #ff2d6f;
+    color: #ffffff; }
+    .btn.pink{
+      background: white;
+      border-color: rgba(255,45,111,.55);
+    }
+    .btn.pink:hover{
+      background:#ff2d6f ;
+      color: #fff;
+    }   
+
+    /* RIGHT IMAGES */
+    .right{
+      display:grid;
+      gap: 18px;
+      justify-items:center;
+      padding-top: 74px; /* match screenshot spacing */
+    }
+    .shot{
+      width: 360px;
+      max-width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 14px 30px rgba(0,0,0,.22);
+    }
+    .shot img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    /* LOGOUT */
+    .logout-wrap{
+      display:flex;
+      justify-content:center;
+      margin-top: 18px;
+    }
+    .logout{
+      padding: 8px 20px;
+      border-radius: 10px;
+      border: 0;
+      cursor:pointer;
+      background: var(--accent);
+      color:#fff;
+      font-weight:800;
+      font-size: 12px;
+      box-shadow: 0 14px 26px rgba(255,45,111,.20);
+    }
+    .logout:hover{ background: var(--accent2); }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <a class="brand" href="home.html" aria-label="Luxe Salon Home">
+        <!-- simple salon icon -->
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        <span>Luxe Salon</span>
+      </a>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="service.html">Services</a>
+        <a class="active" href="membership.html">Membership</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="avatar">
+          <img src="animation 3.jpg" alt="Profile" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- LEFT -->
+      <div>
+        <div class="user">
+          <div class="pic">
+            <img src="animation 6.jpg" alt="Sophia Bennett" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <h2>Sophia Bennett</h2>
+            <p>sophia.bennett@email.com</p>
+          </div>
+        </div>
+
+        <div class="title-row">Upcoming Bookings</div>
+        <div class="underline"></div>
+
+        <div class="bookings">
+          <div class="booking">
+            <div class="id">Booking ID: #12345</div>
+            <h3>Haircut &amp; Style</h3>
+            <div class="meta">
+              Date: July 15, 2024 • Time: 2:00 PM • Stylist: Emily Carter • Status: Confirmed
+            </div>
+            <button class="btn pink">Cancel</button>
+          </div>
+
+          <div class="booking">
+            <div class="id">Booking ID: #67890</div>
+            <h3>Manicure</h3>
+            <div class="meta">
+              Date: July 20, 2024 • Time: 10:00 AM • Stylist: Olivia Davis • Status: Confirmed
+            </div>
+            <button class="btn">Reschedule</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <div class="shot">
+          <img src="haircut 2.jpg" alt="Haircut" onerror="this.style.display='none'">
+        </div>
+        <div class="shot">
+          <img src="manicure.jpg" alt="Manicure" onerror="this.style.display='none'">
+        </div>
+
+        <div class="logout-wrap">
+          <button class="logout" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  // logout click -> home page
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    window.location.href = "home.html";
+  });
+</script>
+</body>
+</html>

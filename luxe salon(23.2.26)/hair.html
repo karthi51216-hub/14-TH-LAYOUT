@@ -1,0 +1,695 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxe Salon • Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#4b2432;
+      --bg2:#3b1b27;
+      --panel:#ffffff;
+      --panelSoft:#fbf7fb;
+      --text:#ffffff;
+      --dark:#1b0b10;
+      --muted:rgba(255,255,255,.68);
+      --muted2:rgba(255,255,255,.52);
+      --accent:#ff2d6f;
+      --accent2:#ff4d85;
+      --line:rgba(255,255,255,.14);
+      --shadow:0 18px 42px rgba(0,0,0,.28);
+      --radius:18px;
+      --radius2:14px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+
+    .page{
+      width:min(1100px, 96%);
+      margin:0 auto;
+      padding:14px 0 28px;
+    }
+
+    /* NAVBAR */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 18px;
+      border:2px solid var(--accent);
+      border-radius:18px;
+      position:relative;
+      background: rgba(75,36,50,.22);
+      backdrop-filter: blur(10px);
+    }
+    header::after{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:-1px;
+      height:2px;
+      background: var(--accent);
+      opacity:.55;
+      border-radius:999px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color: var(--accent);
+    }
+    .brand svg{ width:26px; height:26px; fill: var(--accent); }
+
+    nav{
+      display:flex;
+      gap:34px;
+      align-items:center;
+      font-weight:600;
+      font-size:14px;
+    }
+    nav a{ color: rgba(255,255,255,.88); }
+    nav a:hover{ color:#fff; }
+    nav a.active{ color:#fff; }
+
+    .avatar{
+      width:42px; height:42px;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* HERO */
+    .hero{
+      margin-top:14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      overflow:hidden;
+      min-height: 280px;
+      position:relative;
+      box-shadow: var(--shadow);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom, rgba(43,18,28,.08), rgba(43,18,28,.90)),
+        url("design 1.jpg");
+      background-size:cover;
+      background-position:center;
+    }
+    .hero-inner{
+      position:relative;
+      padding: 42px 40px;
+      display:grid;
+      gap: 10px;
+      max-width: 760px;
+    }
+    .hero h1{
+      margin:0;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .hero p{
+      margin:0;
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      max-width: 560px;
+    }
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      padding: 10px 14px;
+      border-radius: 10px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      color:#fff;
+      font-weight:800;
+      font-size: 12px;
+      cursor:pointer;
+    }
+    .btn:hover{ background: rgba(255,255,255,.14); }
+    .btn.primary{
+      background: var(--accent);
+      border-color: rgba(255,45,111,.45);
+      box-shadow: 0 14px 26px rgba(255,45,111,.20);
+    }
+    .btn.primary:hover{ background: var(--accent2); }
+
+    /* SECTION HEAD */
+    .sec{
+      margin-top: 18px;
+    }
+    .sec-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin: 12px 0 10px;
+    }
+    .sec h2{
+      margin:0;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: rgba(255,255,255,.80);
+    }
+    .chips{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .chip{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.82);
+      font-weight:800;
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+    }
+    .chip.active{
+      background: rgba(255,45,111,.18);
+      border-color: rgba(255,45,111,.55);
+    }
+
+    /* SERVICES GRID */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1020px){
+      .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px){
+      .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-inner{ padding: 34px 18px; }
+    }
+
+    .card{
+      background: rgba(255,255,255,.06);
+      border: 2px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 112px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.16);
+      cursor:pointer;
+    }
+    .card:hover{ border-color: rgba(255,45,111,.45); }
+    .thumb{
+      width: 54px; height: 54px;
+      border-radius: 10px;
+      overflow:hidden;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(0,0,0,.12);
+      margin-bottom: 10px;
+    }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .card .t{
+      margin:0;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .card .s{
+      margin: 4px 0 0;
+      font-size: 10px;
+      color: rgba(255,255,255,.60);
+    }
+
+    /* FEATURED STYLISTS (circle) */
+    .circleRow{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .sty{
+      width: 110px;
+      text-align:center;
+    }
+    .sty .pic{
+      width: 88px; height: 88px;
+      border-radius: 999px;
+      overflow:hidden;
+      margin:0 auto 8px;
+      border: 2px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.12);
+      box-shadow: 0 10px 22px rgba(0,0,0,.18);
+    }
+    .sty .pic img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .sty .n{
+      margin:0;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .sty .r{
+      margin: 4px 0 0;
+      font-size: 10px;
+      color: rgba(255,255,255,.60);
+    }
+
+    /* TRENDING */
+    .trend{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px){
+      .trend{ grid-template-columns: 1fr; }
+    }
+    .trendCard{
+      background: rgba(255,255,255,.06);
+      border: 2px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.16);
+    }
+    .trendImg{
+      height: 120px;
+      border-radius: 10px;
+      overflow:hidden;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(0,0,0,.12);
+    }
+    .trendImg img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .trendCard .n{
+      margin: 10px 0 0;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* REVIEWS */
+    .reviews{
+      margin-top: 8px;
+      display:grid;
+      gap: 12px;
+      max-width: 720px;
+    }
+    .rev{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .stars{
+      font-size: 12px;
+      color: #ffd26e;
+      margin-top: 2px;
+      white-space:nowrap;
+    }
+    .rev h4{
+      margin:0;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .rev p{
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta{
+      text-align:center;
+      margin-top: 22px;
+      padding: 22px 0 6px;
+    }
+    .cta h3{
+      margin:0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .cta p{
+      margin: 6px 0 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,.65);
+    }
+    .cta .hero-actions{ justify-content:center; }
+
+    /* FOOTER */
+    footer{
+      margin-top: 18px;
+      background: rgba(20,10,14,.72);
+      border-top:1px solid rgba(255,255,255,.10);
+      padding: 22px 0 12px;
+    }
+    .footerTop{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    @media (max-width: 900px){
+      .footerTop{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px){
+      .footerTop{ grid-template-columns: 1fr; }
+    }
+    .footerTitle{
+      margin:0 0 10px;
+      font-size: 13px;
+      font-weight: 900;
+   
+    }
+    .footerTitle1{
+      margin:0 0 10px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .footerText{
+      margin:0;
+      font-size: 12px;
+      color: rgba(255,255,255,.70);
+      line-height:1.6;
+      max-width: 280px;
+    }
+    .footerList{
+      list-style:none; padding:0; margin:0;
+      display:grid; gap:10px;
+    }
+    .footerList a{
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    .footerList a:hover{ color:#fff; }
+
+    .socialRow{ display:flex; gap:12px; margin-top: 12px; }
+    .social{
+      width:38px; height:38px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:#fff;
+      text-decoration:none;
+    }
+    .footerBottom{
+      text-align:center;
+      padding-top: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- NAV -->
+    <header>
+      <a class="brand" href="home.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        Luxe Salon
+      </a>
+
+      <nav>
+        <a class="active" href="home.html">Home</a>
+        <a href="service.html">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="avatar">
+        <a href="user.html"><img src="animation 3.jpg" alt="Profile"></a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>HairCut &amp; HairCare Services</h1>
+        <p>Experience premium salon services with expert stylists and easy appointment booking.</p>
+        <div class="hero-actions">
+         <a href="booking.html"><button class="btn primary" id="bookBtn">Book Appointment</button></a>
+          <a href="membership.html"><button class="btn" id="memberBtn">Get Membership</button></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="sec" id="services">
+      <div class="sec-top">
+        <div>
+          <div class="pill">Fillter Services</div>
+        </div>
+        <div class="chips">
+        
+          <button class="chip" data-filter="hair">Women</button>
+          <button class="chip" data-filter="skin">men</button>
+          <button class="chip" data-filter="spa">kids</button>
+        </div>
+      </div>
+
+      <h2>Our Services</h2>
+
+      <div class="grid" id="serviceGrid">
+        <!-- service cards -->
+        <div class="card" data-cat="hair">
+          <a href="service-detail.html"><div class="thumb"><img src="women 1.jpg" alt=""></div></a>
+          <p class="t">Women's  Hair Cut</p>
+          <p class="s">Trendy cuts tailored to your style</p>
+        </div>
+
+        <div class="card" data-cat="hair">
+          <div class="thumb"><img src="men 1.jpg" alt=""></div>
+          <p class="t">Men's Hair Cut</p>
+          <p class="s">Precision cuts for a sharp look</p>
+        </div>
+
+        <div class="card" data-cat="hair">
+          <div class="thumb"><img src="kids1.jpg" alt=""></div>
+          <p class="t">Kids Hair Cut</p>
+          <p class="s">Fun and safe cuts fir the little ones </p>
+        </div>
+
+        <div class="card" data-cat="hair">
+          <div class="thumb"><img src="hairstyling.jpg" alt=""></div>
+          <p class="t">Hair Styling</p>
+          <p class="s">Styling for any occasion</p>
+        </div>
+
+        <div class="card" data-cat="hair">
+          <div class="thumb"><img src="color.jpg" alt=""></div>
+          <p class="t">Hair Coloring</p>
+          <p class="s">Vibrant colors and highlights</p>
+        </div>
+
+        <div class="card" data-cat="skin">
+          <div class="thumb"><img src="hair spa.jpg" alt=""></div>
+          <p class="t">hair spa</p>
+          <p class="s">Relaxing treatments for healthy hair</p>
+        </div>
+
+        <div class="card" data-cat="skin">
+          <div class="thumb"><img src="straingting.jpg" alt=""></div>
+          <p class="t">Hair Straighting</p>
+          <p class="s">Sleek and straight hair</p>
+        </div>
+
+        <div class="card" data-cat="hair">
+          <div class="thumb"><img src="soomthening.jpg" alt=""></div>
+          <p class="t">Hair Smoothening</p>
+          <p class="s">Smooth  and manageable hair</p>
+        </div>
+
+       
+      </div>
+    </section>
+
+    <!-- FEATURED STYLISTS -->
+    <section class="sec">
+      <h2>Featured Stylists</h2>
+      <div class="circleRow">
+        <div class="sty">
+          <div class="pic"><img src="animation 6.jpg" alt=""></div>
+          <p class="n">Sophia Bennett</p>
+          <p class="r"> Specializes in women's cits and styling</p>
+        </div>
+        <div class="sty">
+          <div class="pic"><img src="animation 2.jpg" alt=""></div>
+          <p class="n">Ethan Carter</p>
+          <p class="r">Expert in men's grooming and trends</p>
+        </div>
+        <div class="sty">
+          <div class="pic"><img src="humen girl 2.jpg" alt=""></div>
+          <p class="n">Olivia Harper</p>
+          <p class="r">Coloring and treatment specialist</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="sec">
+      <h2>Trending Hairstyles</h2>
+      <div class="trend">
+        <div class="trendCard">
+          <div class="trendImg"><img src="bob cut.jpg" alt=""></div>
+          <p class="n">Bob Cut</p>
+        </div>
+        <div class="trendCard">
+          <div class="trendImg"><img src="layered.jpg" alt=""></div>
+          <p class="n">Layered Cut</p>
+        </div>
+        <div class="trendCard">
+          <div class="trendImg"><img src="picie.jpg" alt=""></div>
+          <p class="n">Pixie Cut</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="sec">
+      <h2>Customer Reviews</h2>
+      <div class="reviews">
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <div>
+            <h4>Anna Thompson</h4>
+            <p>Absolutely loved the haircut! The staff was professional and friendly. Highly recommended.</p>
+          </div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <div>
+            <h4>James Davis</h4>
+            <p>Great service and neat ambience. Booking was smooth and the stylist was excellent.</p>
+          </div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <div>
+            <h4>Chloe Wilson</h4>
+            <p>This salon is amazing. My hair feels better and looks fantastic. Highly recommend!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h3>Book Your Perfect Salon Appointment</h3>
+      <p>Experience the best salon services and book your appointment with ease.</p>
+      <div class="hero-actions">
+        <a href="booking.html"><button class="btn primary" id="bookBtn2">Book Appointment</button></a>
+        <a href="membership.html"><button class="btn" id="memberBtn2">Get Membership</button></a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="page">
+      <div class="footerTop">
+        <div>
+          <a href="home.html">
+            <h2 class="footerTitle1">Luxe Salon</h2>
+          <p class="footerText">Premium salon services with expert stylists and easy appointment booking.</p>
+          <div class="socialRow">
+            <a class="social" href="#" aria-label="Link">↗</a>
+            <a class="social" href="#" aria-label="X">X</a>
+            <a class="social" href="#" aria-label="Facebook">f</a>
+            <a class="social" href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footerTitle">Links</h3>
+          <ul class="footerList">
+            <li><a href="service.html">Our Services</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="#services">Book Now</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footerTitle">Support</h3>
+          <ul class="footerList">
+            <li><a href="#">Terms &amp; Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footerTitle">Contact</h3>
+          <ul class="footerList">
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li><a href="mailto:luxe@salon.com">luxe@salon.com</a></li>
+            <li><a href="#">Salem, Tamil Nadu</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footerBottom">
+        Copyright © Luxe Salon 2026. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // filter chips
+  const chips = document.querySelectorAll(".chip");
+  const cards = document.querySelectorAll("#serviceGrid .card");
+
+  chips.forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      chips.forEach(c=>c.classList.remove("active"));
+      chip.classList.add("active");
+
+      const f = chip.dataset.filter;
+      cards.forEach(card=>{
+        const cat = card.dataset.cat;
+        card.style.display = (f==="all" || cat===f) ? "block" : "none";
+      });
+    });
+  });
+
+  // buttons -> navigate
+  const goBooking = () => window.location.href = "booking.html";
+  const goMembership = () => window.location.href = "membership.html";
+
+  document.getElementById("bookBtn").addEventListener("click", goBooking);
+  document.getElementById("bookBtn2").addEventListener("click", goBooking);
+  document.getElementById("memberBtn").addEventListener("click", goMembership);
+  document.getElementById("memberBtn2").addEventListener("click", goMembership);
+</script>
+</body>
+</html>

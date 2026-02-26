@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your booking • Luxe Salon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#4b2432;
+      --text:#fff;
+      --muted:rgba(255,255,255,.65);
+      --accent:#ff2d6f;
+      --accent2:#ff4d85;
+      --line:rgba(255,255,255,.14);
+      --shadow:0 18px 42px rgba(0,0,0,.28);
+      --radius:14px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+    .page{ width:min(1100px, 96%); margin:0 auto; padding:14px 0 28px; }
+
+    /* NAVBAR */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 18px;
+      border:2px solid var(--accent);
+      border-radius: 18px;
+      position:relative;
+    }
+    header::after{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:-1px;
+      height:2px;
+      background: var(--accent);
+      opacity:.55;
+      border-radius:999px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; color:var(--accent);
+    }
+    .brand svg{ width:26px; height:26px; fill:var(--accent); }
+    nav{ display:flex; gap:34px; align-items:center; font-weight:600; font-size:14px; }
+    nav a{ color: rgba(255,255,255,.88); }
+    nav a:hover{ color:#fff; }
+    .avatar{
+      width:42px; height:42px; border-radius:14px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* CONTENT */
+    h1{ margin:18px 0 10px; font-size:28px; font-weight:900; }
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding-top: 6px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .layout{ grid-template-columns: 1fr; }
+    }
+
+    /* FORM COLUMN (LEFT) */
+    .form{
+      max-width: 520px;
+    }
+    .field{
+      margin: 18px 0 22px;
+      position:relative;
+    }
+    .label{
+      font-size: 14px;
+      font-weight:700;
+      margin-bottom: 8px;
+      display:block;
+    }
+    .input{
+      width: 290px;
+      max-width: 100%;
+      background: #fff;
+      border: 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight:600;
+      outline:none;
+    }
+    .input::placeholder{ color:#6b7280; font-weight:500; }
+
+    /* right side edit buttons (like screenshot) */
+    .editBtn{
+      position:absolute;
+      right: 0;
+      top: 28px;
+      transform: translateX(320px);
+      padding: 4px 18px;
+      border-radius: 6px;
+      border:1px solid rgba(255,45,111,.75);
+      background: transparent;
+      color:#fff;
+      font-weight:700;
+      font-size: 12px;
+      cursor:pointer;
+    }
+    @media (max-width: 900px){
+      .editBtn{ transform:none; right:auto; left: 310px; }
+    }
+    @media (max-width: 520px){
+      .editBtn{ left:auto; right:0; top: 30px; }
+    }
+
+    /* DROPDOWN */
+    .dd{
+      width: 290px;
+      max-width: 100%;
+      margin-top: 8px;
+      background:#fff;
+      border-radius: 0 0 8px 8px;
+      overflow:hidden;
+      display:none;
+      box-shadow: 0 18px 35px rgba(0,0,0,.25);
+    }
+    .dd.show{ display:block; }
+    .dd button{
+      width:100%;
+      text-align:left;
+      border:0;
+      background:#fff;
+      padding: 12px 14px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .dd button:hover{ background:#f3f4f6; }
+
+    /* TIME POPUP (2nd image style) */
+    .timePanel{
+      width: 520px;
+      max-width: 100%;
+      background:#fff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+      display:none;
+      box-shadow: 0 18px 42px rgba(0,0,0,.30);
+    }
+    .timePanel.show{ display:block; }
+    .timeGrid{
+      width: 420px;
+      max-width: 100%;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1fr 50px 1fr;
+      gap: 12px 14px;
+      align-items:center;
+      justify-items:center;
+      padding: 10px 0 0;
+    }
+    .timeItem{
+      font-weight:900;
+      color:#111827;
+      cursor:pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    .timeItem:hover{ background:#f3f4f6; }
+    .dash{ font-weight:900; color:#111827; }
+
+    /* FOOT BAR */
+    .summaryRow{
+      margin-top: 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      width:min(820px, 96%);
+      gap:16px;
+    }
+    .totalLabel{ font-size:18px; font-weight:800; }
+    .totalVal{ font-size:16px; font-weight:900; }
+
+    .ctaRow{
+      width:min(820px, 96%);
+      margin-top: 14px;
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .primary{
+      min-width: 340px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border:0;
+      background: var(--accent);
+      color:#fff;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .primary:hover{ background: var(--accent2); }
+
+    .lateBtn{
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.10);
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .lateBtn:hover{ background: rgba(255,255,255,.14); }
+
+    /* helper text */
+    .hint{
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(255,255,255,.55);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <a class="brand" href="home.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        Luxe Salon
+      </a>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="service.html">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="avatar">
+        <img src="animation 3.jpg" alt="Profile">
+      </div>
+    </header>
+
+    <h1>Your booking</h1>
+
+    <div class="layout">
+      <!-- LEFT FORM -->
+      <div class="form" id="formArea">
+
+        <!-- SERVICE -->
+        <div class="field" id="serviceField">
+          <span class="label">Service</span>
+          <input class="input" id="serviceInput" type="text" value="Haircut" readonly />
+          <button class="editBtn" type="button" id="serviceEdit">Edit</button>
+
+          <div class="dd" id="serviceDD">
+            <button type="button" data-val="Haircut">Haircut</button>
+            <button type="button" data-val="Makeup">Makeup</button>
+            <button type="button" data-val="Skincare">Skincare</button>
+            <button type="button" data-val="Spa">Spa</button>
+          </div>
+        </div>
+
+        <!-- STYLIST -->
+        <div class="field">
+          <span class="label">Stylist</span>
+          <input class="input" id="stylistInput" type="text" placeholder="Select Stylish" readonly />
+          <button class="editBtn" type="button" id="stylistEdit">Edit</button>
+          <div class="hint">Click Stylist → opens stylist page</div>
+        </div>
+
+        <!-- DATE -->
+        <div class="field">
+          <span class="label">Date</span>
+          <input class="input" id="dateInput" type="date" />
+          <button class="editBtn" type="button" id="dateEdit">Edit</button>
+        </div>
+
+        <!-- TIME -->
+        <div class="field" id="timeField">
+          <span class="label">Time</span>
+          <input class="input" id="timeInput" type="text" placeholder="Select time" readonly />
+          <button class="editBtn" type="button" id="timeEdit">Edit</button>
+
+          <!-- popup list like 2nd image -->
+          <div class="timePanel" id="timePanel">
+            <div class="timeGrid" id="timeGrid"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT EMPTY AREA (screenshot has blank space) -->
+      <div></div>
+    </div>
+
+    <div class="summaryRow">
+      <div class="totalLabel">Total</div>
+      <div class="totalVal" id="totalVal">$120</div>
+    </div>
+
+    <div class="ctaRow">
+      <button class="primary" id="payBtn">Proceed to Payment</button>
+     
+    </div>
+
+  </div>
+
+<script>
+  // ---------- SERVICE DROPDOWN ----------
+  const serviceInput = document.getElementById("serviceInput");
+  const serviceEdit  = document.getElementById("serviceEdit");
+  const serviceDD    = document.getElementById("serviceDD");
+
+  function toggleServiceDD(){
+    serviceDD.classList.toggle("show");
+  }
+  serviceInput.addEventListener("click", toggleServiceDD);
+  serviceEdit.addEventListener("click", toggleServiceDD);
+
+  serviceDD.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button[data-val]");
+    if(!btn) return;
+    serviceInput.value = btn.dataset.val;
+    serviceDD.classList.remove("show");
+    updateTotal();
+  });
+
+  // close dropdown on outside click
+  document.addEventListener("click", (e)=>{
+    if(!document.getElementById("serviceField").contains(e.target)){
+      serviceDD.classList.remove("show");
+    }
+  });
+
+  // ---------- STYLIST (open stylist page) ----------
+  const stylistInput = document.getElementById("stylistInput");
+  const stylistEdit  = document.getElementById("stylistEdit");
+
+  function openStylistPage(){
+    // go to your stylist page
+    window.location.href = "stylist.html";
+  }
+  stylistInput.addEventListener("click", openStylistPage);
+  stylistEdit.addEventListener("click", openStylistPage);
+
+  // if stylist selected from stylist.html (stored in localStorage)
+  const savedStylist = localStorage.getItem("selectedStylist");
+  if(savedStylist){
+    try{
+      const s = JSON.parse(savedStylist);
+      stylistInput.value = s.name || "";
+    }catch(e){}
+  }
+
+  // ---------- DATE ----------
+  const dateInput = document.getElementById("dateInput");
+  // default date like screenshot
+  // (set to 2024-07-20 if empty)
+  if(!dateInput.value){
+    dateInput.value = "2024-07-20";
+  }
+
+  // ---------- TIME PANEL ----------
+  const timeInput = document.getElementById("timeInput");
+  const timeEdit  = document.getElementById("timeEdit");
+  const timePanel = document.getElementById("timePanel");
+  const timeGrid  = document.getElementById("timeGrid");
+  const timeField = document.getElementById("timeField");
+
+  function fmt(n){ return String(n).padStart(2,"0"); }
+  function toLabel(h){
+    const isPM = h >= 12;
+    const hr12 = (h % 12) === 0 ? 12 : (h % 12);
+    return `${fmt(hr12)}.00 ${isPM ? "PM" : "AM"}`;
+  }
+
+  // build time list like screenshot (12AM-1AM ... )
+  const slots = [];
+  for(let h=0; h<24; h++){
+    const start = toLabel(h);
+    const end = toLabel((h+1)%24);
+    slots.push({ start, end, value: `${start}-${end}` });
+  }
+
+  function renderSlots(){
+    timeGrid.innerHTML = "";
+    slots.slice(0,5).forEach(s => {
+      // show only first few like screenshot (you can show all 24 if you want)
+    });
+    // show all 24 (scroll not needed in screenshot crop)
+    slots.forEach(s=>{
+      const a = document.createElement("div");
+      a.className = "timeItem";
+      a.textContent = s.start;
+      const dash = document.createElement("div");
+      dash.className = "dash";
+      dash.textContent = "-";
+      const b = document.createElement("div");
+      b.className = "timeItem";
+      b.textContent = s.end;
+
+      // click on start OR end selects that slot
+      const select = ()=>{
+        timeInput.value = `${s.start}-${s.end}`;
+        timePanel.classList.remove("show");
+      };
+      a.addEventListener("click", select);
+      b.addEventListener("click", select);
+
+      timeGrid.appendChild(a);
+      timeGrid.appendChild(dash);
+      timeGrid.appendChild(b);
+    });
+  }
+  renderSlots();
+
+  function toggleTimePanel(){
+    timePanel.classList.toggle("show");
+  }
+  timeInput.addEventListener("click", toggleTimePanel);
+  timeEdit.addEventListener("click", toggleTimePanel);
+
+  // hide time panel when click outside
+  document.addEventListener("click", (e)=>{
+    if(!timeField.contains(e.target)){
+      timePanel.classList.remove("show");
+    }
+  });
+
+  // ---------- TOTAL LOGIC ----------
+  const totalVal = document.getElementById("totalVal");
+  function updateTotal(){
+    const map = {
+      "Haircut": 120,
+      "Makeup": 200,
+      "Skincare": 150,
+      "Spa": 300
+    };
+    const price = map[serviceInput.value] ?? 120;
+    totalVal.textContent = `$${price}`;
+  }
+  updateTotal();
+
+  // ---------- BUTTONS ----------
+  document.getElementById("payBtn").addEventListener("click", ()=>{
+    // save booking info
+    const booking = {
+      service: serviceInput.value,
+      stylist: stylistInput.value,
+      date: dateInput.value,
+      time: timeInput.value,
+      total: totalVal.textContent
+    };
+    localStorage.setItem("bookingInfo", JSON.stringify(booking));
+    window.location.href = "secure-payment.html"; // change if needed
+  });
+
+  document.getElementById("lateBtn").addEventListener("click", ()=>{
+    alert("Late booking added! ");
+  });
+</script>
+</body>
+</html>

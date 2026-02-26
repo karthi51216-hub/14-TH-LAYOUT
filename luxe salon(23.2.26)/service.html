@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>service</title>
+
+    <link rel="stylesheet" href="service.css">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+    <header>
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="#top">
+        <span class="dot"></span>
+        <span>Luxe Salon</span>
+      </a>
+
+      <nav class="menu" id="deskMenu">
+        <a href="home.html">Home</a>
+        <a class="active" href="service.html">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="navRight">
+        <div class="avatar" title="Profile">
+         <a href="user.html"><img src="animation 3.jpg" alt="profile"></a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <div class="mobileMenu" id="mobileMenu">
+      <a href="#home" data-close>Home</a>
+      <a href="#services" data-close>Services</a>
+      <a href="#membership" data-close>Membership</a>
+      <a href="#contact" data-close>Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="container">
+
+    <!-- Our Services -->
+    <section class="section" id="services">
+      <h3 class="title">Our Services</h3>
+
+      <div class="servicesGrid">
+        <article class="serviceCard">
+          <a href="hair.html"><img class="serviceImg" alt="Hair" src="hair.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Hair</p>
+          </div>
+        </article>
+
+        <article class="serviceCard">
+          <a href="skincare.html"><img class="serviceImg" alt="Facial" src="facial.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Facial</p>
+          </div>
+        </article>
+
+        <article class="serviceCard">
+          <a href="spa.html"><img class="serviceImg" alt="Spa" src="spa.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Spa</p>
+          </div>
+        </article>
+
+        <article class="serviceCard">
+          <a href="makeup.html"><img class="serviceImg" alt="Makeup" src="makeup.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Makeup</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Stylists -->
+    <section class="section">
+      <h3 class="title">Featured Stylists</h3>
+
+      <div class="stylistsRow">
+        <div class="stylist">
+          <div class="stylistPic">
+            <img alt="Sophia Bennett" src="animation 1.jpg">
+          </div>
+          <p class="stylistName">Sophia Bennett</p>
+          <p class="stylistRole">Specializes in modern cuts & coloring</p>
+        </div>
+
+        <div class="stylist">
+          <div class="stylistPic">
+            <img alt="Ethan Carter" src="animation 2.jpg">
+          </div>
+          <p class="stylistName">Ethan Carter</p>
+          <p class="stylistRole">Expert in fades, styling & grooming</p>
+        </div>
+
+        <div class="stylist">
+          <div class="stylistPic">
+            <img alt="Olivia Hernandez" src="animation 3.jpg">
+          </div>
+          <p class="stylistName">Olivia Hernandez</p>
+          <p class="stylistRole">Colorist + bridal & event hair</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Hairstyles -->
+    <section class="section">
+      <h3 class="title">Popular Hairstyles</h3>
+
+      <div class="hairGrid">
+        <article class="hairCard">
+          <img alt="Bob Cut" src="haircut 1.jpg">
+          <div class="hairBody">
+            <p class="hairName">Bob Cut</p>
+         
+          </div>
+        </article>
+
+        <article class="hairCard">
+          <img alt="Layered Hair" src="haircut 2.jpg">
+          <div class="hairBody">
+            <p class="hairName">Layered Hair</p>
+          </div>
+        </article>
+
+        <article class="hairCard">
+          <img alt="Pixie Cut" src="haircut 3.jpg">
+          <div class="hairBody">
+            <p class="hairName">Pixie Cut</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skin Care Services -->
+    <section class="section" id="membership">
+      <h3 class="title">Skin Care Services</h3>
+
+      <div class="skinGrid">
+        <div class="skinCard">
+          <div class="skinTop">
+            <div class="skinPic">
+              <img alt="Facial" src="deep.jpg">
+            </div>
+            <div>
+              <p class="skinName">Facial</p>
+              <p class="skinText" style="margin:0; opacity:.9;">Deep cleansing & glow</p>
+            </div>
+          </div>
+          <p class="skinText">Removes impurities and improves hydration for radiant skin.</p>
+        </div>
+
+        <div class="skinCard">
+          <div class="skinTop">
+            <div class="skinPic">
+              <img alt="Clean-up" src="clean.jpg">
+            </div>
+            <div>
+              <p class="skinName">Clean-up</p>
+              <p class="skinText" style="margin:0; opacity:.9;">Quick refresh</p>
+            </div>
+          </div>
+          <p class="skinText">Instant fresh look with mild exfoliation and soothing finish.</p>
+        </div>
+
+        <div class="skinCard">
+          <div class="skinTop">
+            <div class="skinPic">
+              <img alt="Acne Treatment" src="acne.jpg">
+            </div>
+            <div>
+              <p class="skinName">Acne Treatment</p>
+              <p class="skinText" style="margin:0; opacity:.9;">Targeted care</p>
+            </div>
+          </div>
+          <p class="skinText">Reduces acne, calms redness, and helps improve skin texture.</p>
+        </div>
+
+        <div class="skinCard">
+          <div class="skinTop">
+            <div class="skinPic">
+              <img alt="Skin Brightening" src="bright.jpg">
+            </div>
+            <div>
+              <p class="skinName">Skin Brightening</p>
+              <p class="skinText" style="margin:0; opacity:.9;">Even tone</p>
+            </div>
+          </div>
+          <p class="skinText">Helps brighten and even out tone for a healthy looking glow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Our Makeup Artists -->
+    <section class="section">
+      <h3 class="title">Meet Our Makeup Artists</h3>
+
+      <div class="makeupGrid">
+        <div class="artistCard">
+          <div class="artistPic">
+            <img alt="Sophia Bennett" src="animation 4.jpg">
+          </div>
+          <p class="artistName">Sophia Bennett</p>
+          <p class="artistRate">4.9 ★ (350 reviews)</p>
+        </div>
+
+        <div class="artistCard">
+          <div class="artistPic">
+            <img alt="Olivia Carter" src="animation 5.jpg">
+          </div>
+          <p class="artistName">Olivia Carter</p>
+          <p class="artistRate">4.8 ★ (280 reviews)</p>
+        </div>
+
+
+
+        <div class="artistCard">
+          <div class="artistPic">
+            <img alt="Mia Nguyen" src="animation 6.jpg">
+          </div>
+          <p class="artistName">Mia Nguyen</p>
+          <p class="artistRate">4.8 ★ (190 reviews)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <h2 class="ctaTitle">Book Your Perfect Salon Appointment</h2>
+      <p class="ctaText">
+        Experience the ultimate in beauty and relaxation with our expert team.
+        Book your slot now — fast and easy.
+      </p>
+
+      <div class="ctaActions">
+        <a href="booking.html" class="btn btnPrimary">Book Appointment</a>
+        <a href="membership.html" class="btn btnGhost">Get Membership</a>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footerTop">
+      <div>
+        <p class="fTitle">Luxe Salon</p>
+        <p class="fText">Premium salon services with expert stylists and easy appointment booking.</p>
+        <div class="socialRow">
+          <a class="social" href="#" aria-label="Instagram">⌁</a>
+          <a class="social" href="#" aria-label="Twitter">𝕏</a>
+          <a class="social" href="#" aria-label="Facebook">f</a>
+          <a class="social" href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="fTitle">Terms & Policies</p>
+        <ul class="fList">
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="fTitle">Home</p>
+        <ul class="fList">
+          <li><a href="#services">Service</a></li>
+          <li><a href="#membership">Membership</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="fTitle">Contact</p>
+        <ul class="fList">
+          <li><a href="#">(+91) 98765 43210</a></li>
+          <li><a href="#">luxe@salon.com</a></li>
+          <li><a href="#">Salem, Tamil Nadu</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footerBottom">
+      Copyright © Luxe Salon 2026. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  function bookNow(){
+    const msg = document.getElementById("msg");
+    msg.style.display = "block";
+    setTimeout(() => msg.style.display = "none", 2500);
+  }
+
+  // Mobile menu
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  hamburger?.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+  });
+
+  mobileMenu?.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if(!a) return;
+    if(a.hasAttribute("data-close")) mobileMenu.classList.remove("open");
+  });
+
+  // Active link highlight (desktop)
+  const links = Array.from(document.querySelectorAll("#deskMenu a"));
+  const sectionIds = ["home","services","membership","contact"];
+  const sections = sectionIds
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  function setActive(hash){
+    links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === hash));
+  }
+
+  window.addEventListener("scroll", () => {
+    let current = "#services";
+    for(const sec of sections){
+      const r = sec.getBoundingClientRect();
+      if(r.top <= 130 && r.bottom >= 130){
+        current = "#" + sec.id;
+        break;
+      }
+    }
+    setActive(current);
+  });
+</script>
+    
+
+
+
+
+
+</body>
+</html>

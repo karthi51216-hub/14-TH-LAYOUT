@@ -1,0 +1,567 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relaxing Spa Services • Luxe Salon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#4b2432;
+      --text:#fff;
+      --muted:rgba(255,255,255,.68);
+      --muted2:rgba(255,255,255,.52);
+      --accent:#ff2d6f;
+      --accent2:#ff4d85;
+      --line:rgba(255,255,255,.14);
+      --card:rgba(255,255,255,.06);
+      --shadow:0 18px 42px rgba(0,0,0,.28);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+
+    .page{ width:min(1100px, 96%); margin:0 auto; padding:14px 0 26px; }
+
+    /* NAVBAR */
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 18px;
+      border:2px solid var(--accent);
+      border-radius:18px; position:relative;
+      background: rgba(75,36,50,.22);
+      backdrop-filter: blur(10px);
+    }
+    header::after{
+      content:""; position:absolute; left:0; right:0; bottom:-1px;
+      height:2px; background:var(--accent); opacity:.55; border-radius:999px;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800; color:var(--accent);
+    }
+    .brand svg{ width:26px;height:26px; fill:var(--accent); }
+    nav{ display:flex; gap:34px; align-items:center; font-weight:600; font-size:14px; }
+    nav a{ color:rgba(255,255,255,.88); }
+    nav a:hover{ color:#fff; }
+    nav a.active{ color: var(--accent); }
+    .avatar{
+      width:42px;height:42px;border-radius:14px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* HERO */
+    .hero{
+      margin-top:14px;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      min-height: 170px;
+      position:relative;
+      box-shadow: var(--shadow);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom, rgba(43,18,28,.10), rgba(43,18,28,.86)),
+        url("spa design.webp");
+      background-size:cover;
+      background-position:center;
+    }
+    .hero-inner{
+      position:relative;
+      padding: 28px 28px;
+      text-align:center;
+    }
+    .hero h1{
+      margin:0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .hero-actions{ margin-top: 12px; }
+    .btn{
+      padding: 9px 14px;
+      border-radius: 10px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      color:#fff;
+      font-weight:800;
+      font-size: 12px;
+      cursor:pointer;
+    }
+    .btn.primary{
+      background: var(--accent);
+      border-color: rgba(255,45,111,.45);
+      box-shadow: 0 14px 26px rgba(255,45,111,.20);
+    }
+    .btn.primary:hover{ background: var(--accent2); }
+
+    /* MAIN GRID (left list + right images) */
+    .main{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+      align-items:start;
+    }
+    @media (max-width: 860px){
+      .main{ grid-template-columns: 1fr; }
+    }
+
+    .smallTitle{
+      margin: 0 0 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,.72);
+      font-weight: 900;
+    }
+
+    /* Left mini service list */
+    .miniList{ display:grid; gap: 16px; }
+    .mini{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .mini .name{
+      margin:0;
+      font-size: 11px;
+      font-weight: 900;
+      color: rgba(255,255,255,.88);
+    }
+    .mini .sub{
+      margin: 4px 0 0;
+      font-size: 10px;
+      color: rgba(255,255,255,.55);
+    }
+    .miniBtn{
+      padding: 6px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color:#fff;
+      font-weight:800;
+      font-size: 10px;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .miniBtn:hover{ border-color: rgba(255,45,111,.55); }
+
+    /* Right image stack */
+    .stack{
+      display:grid;
+      gap: 16px;
+      justify-items:end;
+    }
+    .stack .img{
+      width: 230px;
+      height: 140px;
+      border-radius: 10px;
+      overflow:hidden;
+      border: 2px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.10);
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .stack .img img{ width:100%; height:100%; object-fit:cover; display:block; }
+    @media (max-width: 860px){
+      .stack{ justify-items:start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack .img{ width:100%; }
+    }
+    @media (max-width: 520px){
+      .stack{ grid-template-columns: 1fr; }
+    }
+
+    /* Ambience */
+    .sec{
+      margin-top: 18px;
+    }
+    .sec h2{
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .para{
+      margin:0;
+      font-size: 11px;
+      color: rgba(255,255,255,.68);
+      line-height: 1.7;
+      max-width: 900px;
+    }
+    .ambi{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .ambi .big{
+      height: 170px;
+      border-radius: 10px;
+      overflow:hidden;
+      border: 2px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.10);
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .ambi img{ width:100%; height:100%; object-fit:cover; display:block; }
+    @media (max-width: 760px){
+      .ambi{ grid-template-columns: 1fr; }
+    }
+
+    /* Ratings */
+    .ratings{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items:start;
+      width: min(900px, 100%);
+    }
+    @media (max-width: 860px){
+      .ratings{ grid-template-columns: 1fr; }
+    }
+    .score{
+      font-weight:900;
+      font-size: 18px;
+    }
+    .score small{
+      display:block;
+      font-size: 10px;
+      color: rgba(255,255,255,.55);
+      font-weight:700;
+      margin-top: 2px;
+    }
+    .bars{ display:grid; gap: 9px; margin-top: 6px; }
+    .barRow{
+      display:grid;
+      grid-template-columns: 30px 1fr 38px;
+      gap: 10px;
+      align-items:center;
+      font-size: 10px;
+      color: rgba(255,255,255,.70);
+    }
+    .track{
+      height: 5px;
+      background: rgba(255,255,255,.12);
+      border-radius: 999px;
+      overflow:hidden;
+    }
+    .fill{
+      height:100%;
+      width: 60%;
+      background: #50d3c3;
+      border-radius: 999px;
+    }
+
+    /* Reviews list */
+    .revList{ margin-top: 10px; display:grid; gap: 12px; width: min(820px, 100%); }
+    .rev{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .stars{ color:#ffd26e; font-size: 12px; margin-top:2px; white-space:nowrap; }
+    .rev h4{ margin:0; font-size: 11px; font-weight: 900; }
+    .rev p{ margin:4px 0 0; font-size: 11px; color: rgba(255,255,255,.65); line-height:1.6; }
+
+    /* CTA */
+    .cta{
+      margin-top: 22px;
+      text-align:center;
+      padding: 16px 0 6px;
+    }
+    .cta h3{ margin:0; font-size: 16px; font-weight: 900; }
+    .cta p{ margin: 6px 0 12px; font-size: 11px; color: rgba(255,255,255,.65); }
+    .ctaActions{ display:flex; justify-content:center; gap: 10px; flex-wrap:wrap; }
+
+    /* FOOTER */
+    footer{
+      margin-top: 18px;
+      background: rgba(20,10,14,.72);
+      border-top:1px solid rgba(255,255,255,.10);
+      padding: 22px 0 12px;
+    }
+    .footerTop{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    @media (max-width: 900px){
+      .footerTop{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px){
+      .footerTop{ grid-template-columns: 1fr; }
+    }
+    .footerTitle1{ margin:0 0 10px; font-size: 15px; font-weight: 900; color: var(--accent); }
+    .footerTitle{ margin:0 0 10px; font-size: 13px; font-weight: 900; }
+    .footerText{
+      margin:0;
+      font-size: 12px;
+      color: rgba(255,255,255,.70);
+      line-height:1.6;
+      max-width: 280px;
+    }
+    .footerList{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+    .footerList a{
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    .footerList a:hover{ color:#fff; }
+    .socialRow{ display:flex; gap:12px; margin-top: 12px; }
+    .social{
+      width:38px; height:38px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:#fff;
+      text-decoration:none;
+    }
+    .footerBottom{ text-align:center; padding-top: 12px; font-size: 11px; color: rgba(255,255,255,.55); }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- NAV -->
+    <header>
+      <a class="brand" href="home.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M10 50h44v6H10zM14 44h36v4H14zM18 38h28v4H18zM22 16c0-6 20-6 20 0v2c0 6-20 6-20 0v-2zM20 26h24c2 0 4 2 4 4v6H16v-6c0-2 2-4 4-4z"/>
+        </svg>
+        Luxe Salon
+      </a>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a class="active" href="service.html">Services</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+
+      <div class="avatar">
+        <img src="animation 3.jpg" alt="Profile">
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Relaxing Spa Services</h1>
+        <div class="hero-actions">
+          <button class="btn primary" id="bookBtn">Book Appointment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <section class="main">
+      <!-- LEFT: list -->
+      <div>
+        <div class="smallTitle">Our Spa Services</div>
+
+        <div class="miniList">
+          <div class="mini">
+            <div>
+              <p class="name">Body  Massage</p>
+              <p class="sub">60 mins | $80</p>
+            </div>
+            <button class="miniBtn" data-service="Body Massage">Book Now</button>
+          </div>
+
+          <div class="mini">
+            <div>
+              <p class="name">Head Massage</p>
+              <p class="sub">30 mins | $145</p>
+            </div>
+            <button class="miniBtn" data-service="Head Massage">Book Now</button>
+          </div>
+
+          <div class="mini">
+            <div>
+              <p class="name">Aroma Therapy</p>
+              <p class="sub">57 mins |$100</p>
+            </div>
+            <button class="miniBtn" data-service="Aroma Therapy">Book Now</button>
+          </div>
+
+          <div class="mini">
+            <div>
+              <p class="name">Hot Oil  Massage</p>
+              <p class="sub">90 mins | $120</p>
+            </div>
+            <button class="miniBtn" data-service="Hot Oil Massage">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: stacked images -->
+      <div class="stack">
+        <div class="img"><img src="Screenshot 1.png" alt=""></div>
+        <div class="img"><img src="Screenshot 2.png" alt=""></div>
+        <div class="img"><img src="Screenshot 3.png" alt=""></div>
+        <div class="img"><img src="Screenshot 4.png" alt=""></div>
+      </div>
+    </section>
+
+    <!-- Ambience -->
+    <section class="sec">
+      <h2>Our Ambience</h2>
+      <p class="para">
+        A luxurious and calming space designed for deep relaxation and rejuvenation.
+        Experience soothing aromas, soft lighting, and expert therapy in a peaceful environment.
+      </p>
+
+      <div class="ambi">
+        <div class="big"><img src="Screenshot 5.png" alt=""></div>
+        <div class="big"><img src="Screenshot 6.png" alt=""></div>
+      </div>
+    </section>
+
+    <!-- Ratings -->
+    <section class="sec">
+      <h2>Ratings &amp; Reviews</h2>
+
+      <div class="ratings">
+        <div>
+          <div class="score">4.8 <small>Overall Rating</small></div>
+
+          <div class="bars">
+            <div class="barRow"><span>5★</span><div class="track"><div class="fill" style="width:82%"></div></div><span>82%</span></div>
+            <div class="barRow"><span>4★</span><div class="track"><div class="fill" style="width:54%"></div></div><span>54%</span></div>
+            <div class="barRow"><span>3★</span><div class="track"><div class="fill" style="width:26%"></div></div><span>26%</span></div>
+            <div class="barRow"><span>2★</span><div class="track"><div class="fill" style="width:12%"></div></div><span>12%</span></div>
+            <div class="barRow"><span>1★</span><div class="track"><div class="fill" style="width:6%"></div></div><span>6%</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="revList">
+            <div class="rev">
+              <div class="stars">★★★★★</div>
+              <div>
+                <h4>Sara Bennett</h4>
+                <p>The aromatherapy session was extremely relaxing. The ambience was calm and the therapist was very gentle. Highly recommended!</p>
+              </div>
+            </div>
+
+            <div class="rev">
+              <div class="stars">★★★★★</div>
+              <div>
+                <h4>Chloe Carter</h4>
+                <p>Foot massage was perfect after a long day. Felt refreshed and light. Great service and clean environment.</p>
+              </div>
+            </div>
+
+            <div class="rev">
+              <div class="stars">★★★★★</div>
+              <div>
+                <h4>Jacob Hill</h4>
+                <p>Body therapy was soothing and professional. The staff explained everything clearly and made the experience comfortable.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h3>Book Your Perfect Salon Appointment</h3>
+      <p>Experience the ultimate beauty and relaxation with our expert team and luxurious treatments.</p>
+      <div class="ctaActions">
+        <button class="btn primary" id="bookBtn2">Book Appointment</button>
+        <button class="btn" id="memberBtn">Get Membership</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="page">
+      <div class="footerTop">
+        <div>
+          <h3 class="footerTitle1">Luxe Salon</h3>
+          <p class="footerText">Premium salon services with expert stylists and easy appointment booking.</p>
+          <div class="socialRow">
+            <a class="social" href="#" aria-label="Link">↗</a>
+            <a class="social" href="#" aria-label="X">X</a>
+            <a class="social" href="#" aria-label="Facebook">f</a>
+            <a class="social" href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footerTitle">Terms &amp; Policies</h3>
+          <ul class="footerList">
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footerTitle">Menu</h3>
+          <ul class="footerList">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="membership.html">Membership</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footerTitle">Contact</h3>
+          <ul class="footerList">
+            <li><a href="tel:+919876543210">(+91) 98765 43210</a></li>
+            <li><a href="mailto:organic@gmail.com">organic@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footerBottom">Copyright, Luxe Salon 2026. All rights reserved.</div>
+    </div>
+  </footer>
+
+<script>
+  // choose mini service -> save service name and go booking
+  document.querySelectorAll(".miniBtn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const s = btn.dataset.service;
+
+      // store into bookingInfo (so booking page auto fill)
+      const booking = JSON.parse(localStorage.getItem("bookingInfo") || "null") || {};
+      booking.service = s;
+      localStorage.setItem("bookingInfo", JSON.stringify(booking));
+
+      window.location.href = "booking.html";
+    });
+  });
+
+  // buttons
+  const goBooking = () => window.location.href = "booking.html";
+  document.getElementById("bookBtn").addEventListener("click", goBooking);
+  document.getElementById("bookBtn2").addEventListener("click", goBooking);
+
+  document.getElementById("memberBtn").addEventListener("click", () => {
+    window.location.href = "membership.html";
+  });
+</script>
+</body>
+</html>

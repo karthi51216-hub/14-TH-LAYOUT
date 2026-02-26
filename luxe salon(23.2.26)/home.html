@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    <link rel="stylesheet" href="home.css">
+
+         <!-- Font (close to screenshot style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    
+ <!-- NAV -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <span class="logoDot"></span>
+          <span>Luxe Salon</span>
+        </a>
+
+        <nav class="menu" id="deskMenu">
+          <a class="active" href="home.html">Home</a>
+          <a href="service.html">Services</a>
+          <a href="membership.html">Membership</a>
+        </nav>
+
+        <div class="navRight">
+          <button class="btn btn-primary" onclick="openLoginPopup()">Login</button>
+
+ 
+          <!-- LOGIN POPUP -->
+        
+<div class="overlay" id="overlay">
+  <div class="modal" id="loginModal">
+    <button class="close" onclick="closePopup()">✕</button>
+
+    <h2>WORLD'S LAST MINUTE ORDERS</h2>
+    <p>Login or Sign Up</p>
+
+   
+    <input type="text" id="phone" class="modal-input" placeholder="+1 (555) 123-4567">
+    <button class="btn modal-continue" onclick="showOtp()">Continue</button>
+  </div>
+
+  <!-- OTP -->
+  <div class="modal" id="otpModal" style="display:none;">
+    <button class="close" onclick="closePopup()">✕</button>
+
+    <h2>OTP VERIFICATION</h2>
+    <p id="otpInfo">We have sent a verification code</p>
+
+    <div class="otpRow">
+      <input class="otp" maxlength="1">
+      <input class="otp" maxlength="1">
+      <input class="otp" maxlength="1">
+      <input class="otp" maxlength="1">
+    </div>
+
+    <button class="btn btn-primary modal-login" onclick="loginSuccess()">Login</button>
+  </div>
+</div>
+<script>
+const loginButtons = document.querySelectorAll(".loginBtn");
+const overlay = document.getElementById("overlay");
+
+// Ensure the global function used by the header button exists
+function openLoginPopup(){
+  overlay.style.display = "flex";
+  document.getElementById("loginModal").style.display = "block";
+  document.getElementById("otpModal").style.display = "none";
+}
+
+loginButtons.forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    overlay.style.display = "flex";
+    document.getElementById("loginModal").style.display="block";
+    document.getElementById("otpModal").style.display="none";
+  });
+});
+
+// clicking the dark overlay (outside the modal) should close the popup
+overlay?.addEventListener("click", closePopup);
+
+// prevent clicks inside the modal from closing it
+document.getElementById("loginModal")?.addEventListener("click", e=>e.stopPropagation());
+document.getElementById("otpModal")?.addEventListener("click", e=>e.stopPropagation());
+
+function closePopup(){
+  overlay.style.display="none";
+  const lm = document.getElementById("loginModal");
+  const om = document.getElementById("otpModal");
+  if(lm) lm.style.display = "none";
+  if(om) om.style.display = "none";
+}
+
+function showOtp(){
+  const phoneVal = document.getElementById("phone")?.value || '';
+  document.getElementById("loginModal").style.display="none";
+  document.getElementById("otpModal").style.display="block";
+  const info = document.getElementById('otpInfo');
+  if(info) info.textContent = phoneVal ? `We sent a verification code to ${phoneVal}` : 'We have sent a verification code';
+
+  // auto fill OTP demo
+  const demo = ["2","5","8","3"];
+  document.querySelectorAll(".otp").forEach((box,i)=>{
+    box.value = demo[i];
+  });
+}
+
+function loginSuccess(){
+  alert("Logged in successfully!");
+  closePopup();
+}
+</script>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="mobileMenu" id="mobileMenu">
+        <a href="home.html" data-close>Home</a>
+        <a href="service.html" data-close>Services</a>
+        <a href="membership.html" data-close>Membership</a>
+        <a href="#login" data-close>Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="hero container" id="home">
+      <div class="heroCard">
+        <div class="heroInner">
+          <h1 class="heroTitle">Book Your Perfect Salon Appointment</h1>
+          <p class="heroText">
+            Experience the ultimate in beauty and relaxation with our expert stylists.
+            Choose your service and reserve your time in minutes.
+          </p>
+          <div class="heroActions">
+           <a href="booking.html" class="btn btn-primary">Book Appointment</a>
+            <a href="membership.html" class="btn btn-ghost">Get Membership</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SERVICES -->
+    <section class="section container" id="services">
+      <h3 class="sectionTitle">Our Services</h3>
+
+      <div class="servicesGrid">
+        <article class="serviceCard">
+          <a href="hair.html"><img class="serviceImg" alt="Hair" src="hair.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Hair</p>
+            <p class="serviceSub">Cut, color & styling</p>
+          </div>
+        </article>
+
+        <article class="serviceCard">
+          <a href="skincare.html"><img class="serviceImg" alt="Facial" src="facial.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Facial</p>
+            <p class="serviceSub">Glow & hydration</p>
+          </div>
+        </article>
+
+        <article class="serviceCard">
+          <a href="spa.html"><img class="serviceImg" alt="Spa" src="spa.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Spa</p>
+            <p class="serviceSub">Relax & refresh</p>
+          </div>
+        </article>
+
+        <article class="serviceCard">
+          <a href="makeup.html"><img class="serviceImg" alt="Makeup" src="makeup.jpg"></a>
+          <div class="serviceBody">
+            <p class="serviceName">Makeup</p>
+            <p class="serviceSub">Bridal & party</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section container">
+      <h3 class="sectionTitle">Why Choose Us</h3>
+
+      <div class="whyGrid">
+        <div class="whyCard">
+          <div class="whyIcon">✦</div>
+          <h4>Expert Stylists</h4>
+          <p>Professional and creative stylists for every occasion.</p>
+        </div>
+
+        <div class="whyCard">
+          <div class="whyIcon">₹</div>
+          <h4>Affordable Pricing</h4>
+          <p>Transparent packages with great value and quality service.</p>
+        </div>
+
+        <div class="whyCard">
+          <div class="whyIcon">♡</div>
+          <h4>Hygienic</h4>
+          <p>Clean, safe, and comfortable experience every time.</p>
+        </div>
+
+        <div class="whyCard">
+          <div class="whyIcon">☑</div>
+          <h4>Easy Booking</h4>
+          <p>Book quickly with a few clicks — no waiting lines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section container" id="membership">
+      <h3 class="sectionTitle">Testimonials</h3>
+
+      <div class="testimonial">
+        <div class="tHead">
+          <div class="avatar">
+            <img alt="User" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80">
+          </div>
+          <div>
+            <p class="tName">Sophia Bennett</p>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="tText">
+          Had an amazing experience at Luxe Salon! The staff was incredibly friendly and professional,
+          and I absolutely loved my new haircut. Highly recommend this salon to anyone looking for top-notch service.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta container">
+      <div class="ctaCard" id="login">
+        <div class="ctaInner">
+          <h2 class="ctaTitle">Book Your Perfect Salon Appointment</h2>
+          <p class="ctaText">
+            Experience the ultimate in beauty and relaxation with our expert stylists.
+            Reserve your time now and feel the difference.
+          </p>
+          <div class="heroActions">
+           <a href="booking.html" class="btn btn-primary">Book Appointment</a>
+            <button class="btn btn-ghost" type="button" onclick="scrollToId('membership')">Get Membership</button>
+          </div>
+          <p id="msg" style="margin:10px 0 0; font-size:12px; color:rgba(255,255,255,.85); display:none;">
+          
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footerTop">
+        <div>
+          <p class="footerTitle">Luxe Salon</p>
+          <p class="footerText">
+            Premium salon services with expert stylists and easy appointment booking.
+          </p>
+
+          <div class="socialRow">
+            <a class="social" href="#" aria-label="Instagram">⌁</a>
+            <a class="social" href="#" aria-label="Twitter">𝕏</a>
+            <a class="social" href="#" aria-label="Facebook">f</a>
+            <a class="social" href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footerTitle">Links</p>
+          <ul class="footerList">
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#login">Book Now</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footerTitle">Support</p>
+          <ul class="footerList">
+            <li><a href="#">Terms & Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footerTitle">Contact</p>
+          <ul class="footerList">
+            <li><a href="#">+91 98765 43210</a></li>
+            <li><a href="#">luxe@salon.com</a></li>
+            <li><a href="#">Salem, Tamil Nadu</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footerBottom">
+        Copyright © Luxe Salon 2026. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Demo action message
+    function fakeBooked(){
+      const msg = document.getElementById("msg");
+      msg.style.display = "block";
+      setTimeout(() => msg.style.display = "none", 2500);
+    }
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburger?.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+    });
+
+    // Close mobile menu on click
+    mobileMenu?.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if(!a) return;
+      if(a.hasAttribute("data-close")){
+        mobileMenu.classList.remove("open");
+      }
+    });
+
+    // Active link on scroll (desktop menu)
+    const sections = ["home","services","membership","login"].map(id => document.getElementById(id)).filter(Boolean);
+    const links = Array.from(document.querySelectorAll("#deskMenu a"));
+
+    function setActive(hash){
+      links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === hash));
+    }
+
+    window.addEventListener("scroll", () => {
+      let current = "#home";
+      for (const sec of sections){
+        const r = sec.getBoundingClientRect();
+        if(r.top <= 120 && r.bottom >= 120){
+          current = "#" + sec.id;
+          break;
+        }
+      }
+      setActive(current);
+    });
+  </script>
+
+
+
+</body>
+</html>
